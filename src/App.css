@@ -1,38 +1,57 @@
-.App {
-  text-align: center;
+.page { max-width: 1160px; margin: auto; padding: 0 clamp(20px, 5vw, 70px) 70px; }
+.site-footer p { border-top: 1px solid var(--rule); padding-top: 16px; color: var(--body-ink); font-size: .875rem; }
+.masthead, nav, figcaption { display: flex; align-items: center; justify-content: space-between; }
+.masthead { min-height: 82px; border-bottom: 1px solid var(--rule); flex-wrap: wrap; gap: 4px 16px; }
+.wordmark { font-size: 36px; letter-spacing: -.045em; font-style: italic; text-decoration: none; }
+nav { gap: clamp(16px, 3vw, 40px); font-size: .9rem; }
+nav a { text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.intro, .collection { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(30px, 7vw, 100px); }
+.intro { align-items: center; padding: clamp(48px, 8vw, 100px) 0; }
+h1 { font-size: clamp(3.5rem, 8.4vw, 7rem); line-height: 1; letter-spacing: -.07em; }
+h1 span { color: var(--accent); }
+.bio p { font-size: 1.12rem; margin-bottom: 16px; }
+.primary-role { display: block; font-size: 1.25rem; line-height: 1.35; text-wrap: balance; margin-bottom: .4rem; }
+.employer { white-space: nowrap; }
+.employer-logo { width: 1em; height: 1em; vertical-align: -.15em; }
+.bio a { font-weight: 600; font-size: .9rem; }
+.collection { border-top: 2px solid var(--strong-rule); padding-top: 28px; }
+h2 { font-size: 2.15rem; line-height: 1.2; letter-spacing: -.045em; margin-bottom: 26px; }
+#teaching p, #music p { color: var(--body-ink); max-width: 68ch; }
+#teaching p + p { margin-top: 1em; }
+.photo-grid figure { container-type: inline-size; }
+.photo-link { display: block; position: relative; background: var(--image-bg); }
+.photo-link img { display: block; width: 100%; height: auto; }
+.music-preview { max-width: 480px; }
+.music-preview figcaption { display: block; white-space: normal; }
+.music-preview figcaption p { margin-top: .4em; }
+.music-preview img { aspect-ratio: 16 / 9; object-fit: cover; }
+.photo-link span { position: absolute; bottom: 12px; right: 12px; background: var(--page-bg); color: var(--ink); padding: 6px 11px; font-size: .82rem; }
+.photo-link:hover span { text-decoration: underline; }
+figcaption { gap: 12px; margin: 10px 0 22px; font-size: .92rem; white-space: nowrap; }
+.photo-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+figcaption small { flex-shrink: 0; color: var(--muted); }
+@container (max-width: 380px) {
+  figcaption { font-size: .85rem; gap: 4px; }
+  figcaption small { font-size: .7rem; }
 }
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+@media (max-width: 700px) {
+  .intro, .collection { grid-template-columns: 1fr; }
+  .intro { gap: 20px; }
+  .collection { gap: 44px; }
+  .masthead { min-height: 68px; }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.bio h1 { margin-bottom: 24px; }
+.bio a + a { margin-left: 20px; }
+.hero-portrait { display: block; width: 100%; max-width: 360px; height: auto; margin-inline: auto; }
+.collection { grid-template-columns: 1fr; }
+.photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; align-items: start; }
+@container (max-width: 330px) {
+  figcaption small { display: none; }
 }
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+@media (max-width: 780px) {
+  .photo-grid { display: block; }
 }
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+@media (max-width: 700px) {
+  .hero-portrait { width: 80vw; }
 }

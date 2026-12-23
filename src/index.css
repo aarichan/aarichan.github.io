@@ -1,13 +1,40 @@
+:root {
+  color-scheme: light dark;
+  --page-bg: #f7f5ef;
+  --ink: #202b24;
+  --body-ink: #475249;
+  --muted: #576056;
+  --rule: #bdc1b4;
+  --strong-rule: #354335;
+  --accent: #985137;
+  --hover: #835035;
+  --focus: #88512e;
+  --image-bg: #e7e5da;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-bg: #000000;
+    --ink: #f2f2f2;
+    --body-ink: #cccccc;
+    --muted: #adadad;
+    --rule: #444444;
+    --strong-rule: #777777;
+    --accent: #eda483;
+    --hover: #f7bca0;
+    --focus: #ffbf8e;
+    --image-bg: #181818;
+  }
+}
+* { box-sizing: border-box; }
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background: var(--page-bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.55;
 }
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
+a { color: inherit; text-underline-offset: .24em; }
+a:hover { color: var(--hover); }
+a:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3, .wordmark { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
