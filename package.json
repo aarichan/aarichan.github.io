@@ -16,6 +16,7 @@
     "deploy": "gh-pages -d build",
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "postbuild": "esbuild prerender.jsx --bundle --platform=node --packages=external --jsx=automatic --loader:.js=jsx --loader:.css=empty --outfile=node_modules/.cache/prerender.cjs && node node_modules/.cache/prerender.cjs",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
@@ -38,6 +39,7 @@
     ]
   },
   "devDependencies": {
+    "esbuild": "^0.25.12",
     "gh-pages": "^5.0.0"
   }
 }
