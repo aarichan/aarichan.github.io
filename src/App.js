@@ -21,7 +21,7 @@ function App() {
         <nav aria-label="Main navigation">
           <a href="#teaching">Teaching</a>
           <a href="#music">Music</a>
-          <a href="#photography">Photography</a>
+          <a href="#photography" data-umami-event="Photography navigation">Photography</a>
         </nav>
       </header>
       <main>
@@ -34,9 +34,9 @@ function App() {
               Photographer · Musician<br />
               Racket Sports Enjoyer · Disc Golfer
             </p>
-            <a href="https://github.com/aarichan">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/aaric-han/">LinkedIn ↗</a>
-            <a href="https://www.instagram.com/aaric.han/">Instagram ↗</a>
+            <a href="https://github.com/aarichan" data-umami-event="GitHub">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/aaric-han/" data-umami-event="LinkedIn">LinkedIn ↗</a>
+            <a href="https://www.instagram.com/aaric.han/" data-umami-event="Instagram personal">Instagram ↗</a>
           </div>
           <a href="/photos/aaric_han_sf_portrait.jpeg" aria-label="San Francisco portrait, view at full resolution">
             <img className="hero-portrait" src="/photos/previews/aaric_han_sf_portrait-480.webp"
@@ -55,7 +55,7 @@ function App() {
           <section id="music">
             <h2>Music</h2>
             <figure className="music-preview">
-              <a className="photo-link" href="https://www.youtube.com/watch?v=8QgE_2MHNQ8" aria-label="Watch the Blue Shades clarinet solo on YouTube">
+              <a className="photo-link" href="https://www.youtube.com/watch?v=8QgE_2MHNQ8" data-umami-event="Blue Shades on YouTube" aria-label="Watch the Blue Shades clarinet solo on YouTube">
                 <img src="/music/blue-shades.jpg" width="480" height="360" alt="" loading="lazy" />
                 <span>▶ Watch on YouTube ↗</span>
               </a>
@@ -64,14 +64,15 @@ function App() {
                 <p>I remember being really nervous about playing such a long solo. 😅</p>
               </figcaption>
             </figure>
-            <p>I also share music on Instagram at <a href="https://www.instagram.com/aaric.sings/">@aaric.sings</a>.</p>
+            <p>I also share music on Instagram at <a href="https://www.instagram.com/aaric.sings/" data-umami-event="Instagram music">@aaric.sings</a>.</p>
           </section>
           <section id="photography">
             <h2>Photography</h2>
             <div className="photo-grid">
             {photos.map(photo => (
               <figure key={photo.id}>
-                <a className="photo-link" href={`/photos/${photo.id}.jpeg`} aria-label={photo.title + ', view at full resolution'}>
+                <a className="photo-link" href={`/photos/${photo.id}.jpeg`}
+                  data-umami-event="Open original photo" data-umami-event-photo={photo.id} aria-label={photo.title + ', view at full resolution'}>
                   <img src={`/photos/previews/${photo.id}-480.webp`}
                     srcSet={`/photos/previews/${photo.id}-480.webp 480w, /photos/previews/${photo.id}-960.webp 960w`}
                     sizes="(max-width: 700px) 90vw, 480px" alt={photo.alt}
@@ -85,7 +86,7 @@ function App() {
               </figure>
             ))}
             </div>
-            <a href="https://www.instagram.com/aaric.photos/">More photography on Instagram ↗</a>
+            <a href="https://www.instagram.com/aaric.photos/" data-umami-event="Instagram photography">More photography on Instagram ↗</a>
           </section>
         </div>
       </main>
